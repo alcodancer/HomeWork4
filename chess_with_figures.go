@@ -86,8 +86,7 @@ func print_figure(figure []rune) {
 	for j := 1; j <= chess_size; j++ {
 		k := j - 1
 		if j > len(figure) {
-			k = k - len(figure)
-			fmt.Printf("%c", figure[k])
+			k = k % len(figure)
 		}
 		//fmt.Printf("%d", k)
 		fmt.Printf("%c", figure[k])
@@ -100,8 +99,8 @@ func print_alphabet() {
 	for i := 1; i <= chess_size; i++ {
 		k := i - 1
 		if i > len(alphabet) {
-			k = k - len(alphabet)
-			fmt.Printf("%c", alphabet[k])
+			k = k % len(alphabet)
+			fmt.Printf("%c", alphabet[(i-1)/len(alphabet)]-1)
 		}
 		//fmt.Printf("%d", k)
 		fmt.Printf("%c", alphabet[k])
